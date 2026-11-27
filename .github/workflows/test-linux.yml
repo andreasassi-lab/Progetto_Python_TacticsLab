@@ -1,0 +1,36 @@
+name: Verifica avvio Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  avvio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+
+      - name: Installa Tkinter e display virtuale
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+
+      - name: Verifica avvio dell'app
+        run: |
+          xvfb-run -a /usr/bin/python3 - <<'PY'
+          import os
+          import tempfile
+          import tkinter as tk
+          import app
+
+          with tempfile.TemporaryDirectory() as directory:
+              app.DB_FILE = os.path.join(directory, "test.db")
+              app.setup_db()
+              root = tk.Tk()
+              root.withdraw()
+              window = app.TacticsLabApp(root)
+              root.after(1000, root.destroy)
+              root.mainloop()
+
+          print("Avvio su Linux riuscito")
+          PY
