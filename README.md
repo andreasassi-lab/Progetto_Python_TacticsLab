@@ -59,7 +59,8 @@ database e caricherà i dati demo.
 - Filtro della rosa per ruolo e squadra.
 - Inserimento/rimozione di singoli giocatori dal campo senza cancellarli dal
   database.
-- Inserimento in campo di tutti i giocatori della squadra filtrata.
+- Inserimento in campo di tutti i giocatori della squadra filtrata tramite il
+  pulsante sopra il campo.
 - Trascinamento delle pedine, salvataggio/caricamento/eliminazione degli Step
   e animazione dallo Step 1 allo Step 2.
 
@@ -68,5 +69,7 @@ database e caricherà i dati demo.
 - `app.py`: applicazione.
 - `tactics_lab.db`: dati SQLite persistenti.
 - `Documentazione_Tecnica_Tactics_Lab.pdf`: relazione tecnica e guida utente.
+- `Guida_Studio_Codice_Tactics_Lab.pdf`: guida tecnica per preparare
+  l'esposizione del codice.
 - `run_linux.sh`: avvio e controllo del supporto Tkinter su Linux.
 - `run_windows.bat`: avvio su Windows.

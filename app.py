@@ -123,7 +123,7 @@ class TacticsLabApp:
         """Inizializza la finestra, lo stato dell'app e i dati dal database."""
         self.root = root
         self.root.title("Tactics-Lab — Serie A Volleyball Edition")
-        self.root.geometry("1280x760")
+        self.root.geometry("1280x700")
         self.root.minsize(1050, 650)
 
         self.drag_data: Dict[str, Any] = {"x": 0, "y": 0, "item": None}
@@ -322,15 +322,21 @@ class TacticsLabApp:
             command=self.remove_player_from_court,
         ).grid(row=0, column=1, padx=(3, 0), sticky="ew")
         court_actions.columnconfigure((0, 1), weight=1)
-        ttk.Button(
-            court_actions,
-            text="Inserisci squadra filtrata in Campo",
-            command=self.add_team_to_court,
-        ).grid(row=1, column=0, columnspan=2, sticky="ew", pady=(5, 0))
-
         # --- CONTENITORE DESTRO (Campo + Pulsanti in Basso) ---
         right_container = ttk.Frame(self.root, padding=10)
         right_container.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+
+        team_toolbar = ttk.Frame(right_container)
+        team_toolbar.pack(side=tk.TOP, fill=tk.X, pady=(0, 5))
+        ttk.Label(
+            team_toolbar,
+            text="Usa il filtro squadra a sinistra:",
+        ).pack(side=tk.LEFT, padx=(0, 8))
+        ttk.Button(
+            team_toolbar,
+            text="Inserisci squadra filtrata in Campo",
+            command=self.add_team_to_court,
+        ).pack(side=tk.LEFT)
 
         # 1. AREA CAMPO DA GIOCO (Sopra)
         center_frame = ttk.Frame(right_container)
